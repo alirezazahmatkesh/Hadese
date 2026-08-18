@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محصول | Hadese</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container header-main">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">
+                    H
+                </div>
+                <div class="logo-name">
+                    <strong>حادثه</strong>
+                    <span>HADESE</span>
+                </div>
+            </a>
+
+            <div class="search-box">
+                <input type="text" id="productSearch" placeholder="جستجوی محصول...">
+                <button>
+                    🔍
+                </button>
+            </div>
+
+            <div class="header-actions">
+                <a href="profile.html" class="header-action">
+                    <span class="action-icon">
+                        👤
+                    </span>
+                    <div>
+                        <small>حساب کاربری</small>
+                        <strong>
+                            ورود / ثبت‌نام
+                        </strong>
+                    </div>
+                </a>
+
+                <a href="cart.html" class="header-action cart-action">
+                    <span class="action-icon">
+                        🛒
+                    </span>
+                    <div>
+                        <small>
+                            سبد خرید
+                        </small>
+                        <strong>
+                            <span id="cartCountText">۰</span>
+                            کالا
+                        </strong>
+                    </div>
+                    <span class="cart-badge" id="cartCount">
+                        ۰
+                    </span>
+                </a>
+            </div>
+        </div>
+
+        <nav class="navigation">
+            <div class="container nav-content">
+                <a href="shop.html" class="category-button">
+                    ← بازگشت به فروشگاه
+                </a>
+
+                <ul class="nav-menu">
+                    <li>
+                        <a href="../index.html">
+                            خانه
+                        </a>
+                    </li>
+                    <li>
+                        <a href="shop.html">
+                            فروشگاه
+                        </a>
+                    </li>
+                    <li>
+                        <a href="installation.html">
+                            خدمات نصب
+                        </a>
+                    </li>
+                    <li>
+                        <a href="about.html">
+                            درباره ما
+                        </a>
+                    </li>
+                    <li>
+                        <a href="contact.html">
+                            تماس با ما
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN -->
+    <main>
+        <section class="product-page section">
+            <div class="container">
+                <!-- مسیر -->
+                <div class="breadcrumb">
+                    <a href="../index.html">
+                        خانه
+                    </a>
+                    <span>
+                        /
+                    </span>
+                    <a href="shop.html">
+                        فروشگاه
+                    </a>
+                    <span>
+                        /
+                    </span>
+                    <span id="breadcrumbProduct">
+                        محصول
+                    </span>
+                </div>
+
+                <!-- PRODUCT -->
+                <div class="product-detail" id="productDetail">
+                    <!-- توسط JS پر می‌شود -->
+                </div>
+
+                <!-- DESCRIPTION -->
+                <div class="product-description-box" id="productDescriptionBox">
+                </div>
+
+                <!-- RELATED -->
+                <section class="related-products">
+                    <div class="section-heading">
+                        <div>
+                            <span>
+                                پیشنهاد Hadese
+                            </span>
+                            <h2>
+                                محصولات مرتبط
+                            </h2>
+                        </div>
+                        <a href="shop.html">
+                            مشاهده همه ←
+                        </a>
+                    </div>
+
+                    <div class="product-grid" id="relatedProducts">
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <div class="logo-icon">
+                        H
+                    </div>
+                    <div class="logo-name">
+                        <strong>
+                            حادثه
+                        </strong>
+                        <span>
+                            HADESE
+                        </span>
+                    </div>
+                </div>
+                <p>
+                    فروشگاه تخصصی دوربین مداربسته،
+                    تجهیزات امنیتی و سیستم‌های حفاظتی.
+                </p>
+            </div>
+
+            <div>
+                <h3>
+                    دسترسی سریع
+                </h3>
+                <ul>
+                    <li>
+                        <a href="../index.html">
+                            خانه
+                        </a>
+                    </li>
+                    <li>
+                        <a href="shop.html">
+                            فروشگاه
+                        </a>
+                    </li>
+                    <li>
+                        <a href="cart.html">
+                            سبد خرید
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>
+                    خدمات
+                </h3>
+                <ul>
+                    <li>
+                        <a href="installation.html">
+                            نصب دوربین
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            تعمیرات
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            مشاوره
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>
+                    ارتباط با ما
+                </h3>
+                <ul class="contact-list">
+                    <li>
+                        📞 ۰۹۱۲۱۲۳۴۵۶۷
+                    </li>
+                    <li>
+                        📧 info@hadese.ir
+                    </li>
+                    <li>
+                        📍 خراسان رضوی
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>
+                    ©️ ۱۴۰۵ Hadese - تمامی حقوق محفوظ است.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="../assets/js/products.js"></script>
+    <script src="../assets/js/cart.js"></script>
+    <script src="../assets/js/product.js"></script>
+</body>
+
+</html>

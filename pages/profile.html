@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حساب کاربری | Hadese</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header-main">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">
+                    H
+                </div>
+                <div class="logo-name">
+                    <strong>
+                        حادثه
+                    </strong>
+                    <span>
+                        HADESE
+                    </span>
+                </div>
+            </a>
+            <a href="shop.html" class="back-cart">
+                فروشگاه
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section class="profile-page">
+            <div class="container">
+                <div class="profile-layout">
+
+                    <!-- SIDEBAR -->
+                    <aside class="profile-sidebar">
+                        <div class="profile-avatar">
+                            👤
+                        </div>
+                        <h2 id="profileName">
+                            کاربر
+                        </h2>
+                        <p id="profilePhone">
+                            -
+                        </p>
+
+                        <nav class="profile-menu">
+                            <a href="#" class="active">
+                                👤 اطلاعات حساب
+                            </a>
+                            <a href="#orders">
+                                📦 سفارش‌های من
+                            </a>
+                            <a href="#favorites">
+                                ❤️ علاقه‌مندی‌ها
+                            </a>
+                            <a href="cart.html">
+                                🛒 سبد خرید
+                            </a>
+                            <button id="logoutBtn">
+                                🚪 خروج از حساب
+                            </button>
+                        </nav>
+                    </aside>
+
+                    <!-- CONTENT -->
+                    <div class="profile-content">
+                        <div class="profile-box">
+                            <h1>
+                                اطلاعات حساب
+                            </h1>
+                            <p>
+                                اطلاعات حساب کاربری شما
+                            </p>
+
+                            <div class="profile-info">
+                                <div>
+                                    <span>
+                                        نام و نام خانوادگی
+                                    </span>
+                                    <strong id="infoName">
+                                        -
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    <span>
+                                        شماره موبایل
+                                    </span>
+                                    <strong id="infoPhone">
+                                        -
+                                    </strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ORDERS -->
+                        <div class="profile-box" id="orders">
+                            <h2>
+                                آخرین سفارش
+                            </h2>
+                            <div id="lastOrder">
+                                هنوز سفارشی ثبت نشده است.
+                            </div>
+                        </div>
+
+                        <!-- FAVORITES -->
+                        <div class="profile-box" id="favorites">
+                            <h2>
+                                علاقه‌مندی‌ها
+                            </h2>
+                            <p>
+                                هنوز محصولی به علاقه‌مندی‌ها اضافه نشده است.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="../assets/js/profile.js"></script>
+</body>
+
+</html>
