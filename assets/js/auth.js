@@ -1,189 +1,229 @@
 // =========================================
 // HADESE - AUTH
 // =========================================
-
+//console.log("AUTH.JS LOADED");
 // =========================================
 // ثبت نام
 // =========================================
-document.addEventListener(
-    "DOMContentLoaded",
-    function () {
+document.addEventListener("DOMContentLoaded", function () {
 
-        const registerForm =
-            document.getElementById(
-                "registerForm"
-            );
+    const registerForm = document.getElementById("registerForm");
 
-        if (registerForm) {
-            registerForm.addEventListener(
-                "submit",
-                function (event) {
-                    event.preventDefault();
+    if (registerForm) {
 
-                    const name =
-                        document
-                        .getElementById(
-                            "registerName"
-                        )
-                        .value
-                        .trim();
+        registerForm.addEventListener("submit", async function (event) {
 
-                    const phone =
-                        document
-                        .getElementById(
-                            "registerPhone"
-                        )
-                        .value
-                        .trim();
+            event.preventDefault();
 
-                    const password =
-                        document
-                        .getElementById(
-                            "registerPassword"
-                        )
-                        .value;
+            //console.log("REGISTER FORM SUBMITTED");
 
-                    const password2 =
-                        document
-                        .getElementById(
-                            "registerPassword2"
-                        )
-                        .value;
+            const name = document
+                .getElementById("registerName")
+                .value
+                .trim();
 
-                    const message =
-                        document.getElementById(
-                            "registerMessage"
-                        );
+            const phone = document
+                .getElementById("registerPhone")
+                .value
+                .trim();
 
-                    if (name.length < 3) {
-                        message.textContent =
-                            "نام را درست وارد کنید.";
-                        return;
+            const password = document
+                .getElementById("registerPassword")
+                .value;
+
+            const password2 = document
+                .getElementById("registerPassword2")
+                .value;
+
+            const message = document.getElementById("registerMessage");
+
+
+            // بررسی نام
+            if (name.length < 3) {
+                message.textContent =
+                    "نام را درست وارد کنید.";
+                return;
+            }
+
+
+            // بررسی شماره موبایل
+            if (!/^09\d{9}$/.test(phone)) {
+                message.textContent =
+                    "شماره موبایل معتبر نیست.";
+                return;
+            }
+
+
+            // بررسی رمز عبور
+            if (password.length < 6) {
+                message.textContent =
+                    "رمز عبور باید حداقل ۶ کاراکتر باشد.";
+                return;
+            }
+
+
+            // بررسی تکرار رمز
+            if (password !== password2) {
+                message.textContent =
+                    "تکرار رمز عبور صحیح نیست.";
+                return;
+            }
+
+
+            // ارسال اطلاعات به بک‌اند
+            try {
+
+                message.textContent =
+                    "در حال ثبت نام...";
+
+                //console.log("REGISTER FORM SUBMITTED");
+
+
+                const response = await fetch(
+                    "http://localhost:3000/api/register",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            name: name,
+                            phone: phone,
+                            password: password
+                        })
                     }
+                );
 
-                    if (!/^09\d{9}$/.test(phone)) {
-                        message.textContent =
-                            "شماره موبایل معتبر نیست.";
-                        return;
-                    }
 
-                    if (password.length < 6) {
-                        message.textContent =
-                            "رمز عبور باید حداقل ۶ کاراکتر باشد.";
-                        return;
-                    }
+                const data = await response.json();
 
-                    if (password !== password2) {
-                        message.textContent =
-                            "تکرار رمز عبور صحیح نیست.";
-                        return;
-                    }
 
-                    const user = {
-                        name: name,
-                        phone: phone,
-                        password: password
-                    };
-
-                    localStorage.setItem(
-                        "hadeseUser",
-                        JSON.stringify(user)
-                    );
-
-                    localStorage.setItem(
-                        "hadeseLoggedIn",
-                        "true"
-                    );
+                // اگر ثبت نام ناموفق بود
+                if (!response.ok) {
 
                     message.textContent =
-                        "ثبت نام با موفقیت انجام شد.";
+                        data.message || "ثبت نام انجام نشد.";
 
-                    setTimeout(
-                        function () {
-                            window.location.href =
-                                "../index.html";
-                        },
-                        800
-                    );
+                    return;
                 }
-            );
-        }
 
-        // =====================================
-        // ورود
-        // =====================================
 
-        const loginForm =
-            document.getElementById(
-                "loginForm"
-            );
+                // ثبت نام موفق
+                message.textContent =
+                    "ثبت نام با موفقیت انجام شد.";
 
-        if (loginForm) {
-            loginForm.addEventListener(
-                "submit",
-                function (event) {
-                    event.preventDefault();
 
-                    const phone =
-                        document
-                        .getElementById(
-                            "loginPhone"
-                        )
-                        .value
-                        .trim();
+                setTimeout(function () {
 
-                    const password =
-                        document
-.getElementById(
-                            "loginPassword"
-                        )
-                        .value;
+                    window.location.href =
+                        "../index.html";
 
-                    const message =
-                        document.getElementById(
-                            "loginMessage"
-                        );
+                }, 1000);
 
-                    const savedUser =
-                        localStorage.getItem(
-                            "hadeseUser"
-                        );
 
-                    if (!savedUser) {
-                        message.textContent =
-                            "ابتدا باید ثبت نام کنید.";
-                        return;
-                    }
+            } catch (error) {
 
-                    const user =
-                        JSON.parse(savedUser);
+                console.error(error);
 
-                    if (
-                        phone !== user.phone ||
-                        password !== user.password
-                    ) {
-                        message.textContent =
-                            "شماره موبایل یا رمز عبور اشتباه است.";
-                        return;
-                    }
+                message.textContent =
+                    "ارتباط با سرور برقرار نشد.";
+            }
 
-                    localStorage.setItem(
-                        "hadeseLoggedIn",
-                        "true"
-                    );
-
-                    message.textContent =
-                        "ورود موفق بود.";
-
-                    setTimeout(
-                        function () {
-                            window.location.href =
-                                "../index.html";
-                        },
-                        800
-                    );
-                }
-            );
-        }
+        });
     }
-);
+
+    // =====================================
+    // ورود
+    // =====================================
+
+    const loginForm = document.getElementById("loginForm");
+
+    if (loginForm) {
+
+        loginForm.addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            const phone = document
+                .getElementById("loginPhone")
+                .value
+                .trim();
+
+            const password = document
+                .getElementById("loginPassword")
+                .value;
+
+            const message = document.getElementById("loginMessage");
+
+            if (!/^09\d{9}$/.test(phone)) {
+                message.textContent = "شماره موبایل معتبر نیست.";
+                return;
+            }
+
+            if (!password) {
+                message.textContent = "رمز عبور را وارد کنید.";
+                return;
+            }
+
+            try {
+
+                message.textContent = "در حال ورود...";
+
+                const response = await fetch(
+                    "http://localhost:3000/api/login",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            phone: phone,
+                            password: password
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    message.textContent =
+                        data.message || "ورود انجام نشد.";
+                    return;
+                }
+
+                // ذخیره اطلاعات کاربر بدون ذخیره رمز عبور
+                localStorage.setItem(
+                    "hadeseUser",
+                    JSON.stringify(data.user)
+                );
+
+                localStorage.setItem(
+                    "hadeseLoggedIn",
+                    "true"
+                );
+
+                message.textContent =
+                    "ورود با موفقیت انجام شد.";
+
+                setTimeout(function () {
+
+                    window.location.href =
+                        "../index.html";
+
+                }, 1000);
+
+            } catch (error) {
+
+                console.error(error);
+
+                message.textContent =
+                    "ارتباط با سرور برقرار نشد.";
+            }
+
+        });
+
+    }

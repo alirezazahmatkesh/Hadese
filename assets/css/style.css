@@ -277,6 +277,31 @@ ul {
     font-size: 9px;
 }
 
+/**/
+.action-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f3f4f6;
+    color: #555;
+
+    border-radius: 10px;
+
+    font-size: 18px;
+
+    transition: all 0.3s ease;
+}
+
+.header-action:hover .action-icon {
+    background: #6c4ab6;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
 
 /* =========================================
    NAVIGATION
