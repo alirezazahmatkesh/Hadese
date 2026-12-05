@@ -80,7 +80,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
                 const response = await fetch(
-                    "http://localhost:3000/api/register",
+                    "https://hadese-backend.onrender.com/api/register",
                     {
                         method: "POST",
 
@@ -172,7 +172,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 message.textContent = "در حال ورود...";
 
                 const response = await fetch(
-                    "http://localhost:3000/api/login",
+                    "https://hadese-backend.onrender.com/api/login",
                     {
                         method: "POST",
 
