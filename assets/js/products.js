@@ -119,6 +119,16 @@ function formatPrice(price) {
 // ساخت کارت محصول
 // =========================================
 function createProductCard(product) {
+
+    const isShopPage = window.location.pathname.includes("/pages/");
+    const productUrl = isShopPage
+        ? "product.html?id=" + product.id
+        : "pages/product.html?id=" + product.id;
+
+    const imageSrc = window.location.pathname.includes("/pages/")
+        ? "../" + product.image
+        : product.image;
+
     return `
         <article class="product-card">
             <div class="product-image">
@@ -131,15 +141,13 @@ function createProductCard(product) {
             ""
         }
                 <button
-                    class="favorite-btn"
-                    onclick="toggleFavorite(${product.id})">
-                    ♡
-                </button>
-<img
-                    src="${product.image}"
-                    alt="${product.name}"
-                    onerror="this.style.display='none'"
-                >
+    class="favorite-btn ${getFavorites().includes(product.id) ? "active" : ""}"
+    onclick="toggleFavorite(${product.id})">
+    ${getFavorites().includes(product.id) ? "♥" : "♡"}
+</button>
+                
+<img src="${imageSrc}" alt="${product.name}" onerror="this.style.display='none'">
+
             </div>
 
             <div class="product-info">
@@ -148,9 +156,7 @@ function createProductCard(product) {
                 </span>
 
                 <h3 class="product-name">
-                    <a href="pages/product.html?id=${product.id}">
-                        ${product.name}
-                    </a>
+                    <a href="${productUrl}">${product.name}</a>
                 </h3>
 
                 <div class="product-rating">
@@ -204,22 +210,47 @@ function displayHomeProducts() {
 // =========================================
 // علاقه‌مندی
 // =========================================
+
+// =========================================
+// علاقه‌مندی‌ها
+// =========================================
+function getFavorites() {
+    return JSON.parse(
+        localStorage.getItem("hadeseFavorites")
+    ) || [];
+}
+
 function toggleFavorite(productId) {
-    let favorites =
-        JSON.parse(
-            localStorage.getItem("hadeseFavorites")
-        ) || [];
+    let favorites = getFavorites();
+
     if (favorites.includes(productId)) {
-        favorites =
-            favorites.filter(id => id !== productId);
+        favorites = favorites.filter(id => id !== productId);
     } else {
         favorites.push(productId);
     }
+
     localStorage.setItem(
         "hadeseFavorites",
         JSON.stringify(favorites)
     );
+
+    // به‌روزرسانی ظاهر قلب‌ها
+    document.querySelectorAll(".favorite-btn").forEach(button => {
+        const id = Number(
+            button.getAttribute("onclick").match(/\d+/)[0]
+        );
+
+        if (id === productId) {
+            button.classList.toggle(
+                "active",
+                favorites.includes(productId)
+            );
+
+            button.innerHTML = favorites.includes(productId) ? "♥" : "♡";
+        }
+    });
 }
+
 
 // =========================================
 // اجرای محصولات

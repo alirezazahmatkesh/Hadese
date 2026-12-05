@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>درخواست نصب | Hadese</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f6fa;
+            font-family: inherit;
+            color: #17243b;
+        }
+
+        .install-hero {
+            background: linear-gradient(120deg, #101d35, #1d3458);
+            padding: 65px 20px 90px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .install-hero::before {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border: 45px solid rgba(255, 255, 255, .04);
+            border-radius: 50%;
+            top: -150px;
+            right: -70px;
+        }
+
+        .install-hero h1 {
+            font-size: 30px;
+            margin: 0 0 15px;
+        }
+
+        .install-hero h1 span {
+            color: #ff9f32;
+        }
+
+        .install-hero p {
+            color: #d3dbea;
+            font-size: 15px;
+            line-height: 2;
+            margin: 0 auto;
+            max-width: 600px;
+        }
+
+        .install-container {
+            width: min(950px, 92%);
+            margin: -45px auto 60px;
+            position: relative;
+        }
+
+        .install-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 12px 40px rgba(20, 35, 60, .08);
+        }
+
+        .form-heading {
+            margin-bottom: 28px;
+            border-right: 4px solid #ff9f32;
+            padding-right: 14px;
+        }
+
+        .form-heading h2 {
+            margin: 0 0 8px;
+            font-size: 21px;
+        }
+
+        .form-heading p {
+            margin: 0;
+            color: #8992a2;
+            font-size: 13px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #263650;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e1e6ee;
+            border-radius: 10px;
+            background: #fafbfd;
+            font-family: inherit;
+            font-size: 14px;
+            color: #263650;
+            outline: none;
+            transition: .25s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #ff9f32;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(255, 159, 50, .12);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            border: none;
+            border-radius: 11px;
+            background: #ff9f32;
+            color: #17243b;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .submit-btn:hover {
+            background: #f28a13;
+            transform: translateY(-2px);
+        }
+
+        .success-message {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: #e9f8ef;
+            color: #247342;
+            border-radius: 10px;
+            text-align: center;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .service-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .feature {
+            background: white;
+            border: 1px solid #edf0f5;
+            border-radius: 14px;
+            padding: 18px 10px;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .feature h3 {
+            font-size: 14px;
+            margin: 5px 0;
+        }
+
+        .feature p {
+            color: #8992a2;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .required-note {
+            font-size: 12px;
+            color: #8b95a5;
+            margin-top: 15px;
+        }
+
+        @media(max-width: 600px) {
+            .install-hero {
+                padding: 45px 18px 75px;
+            }
+
+            .install-hero h1 {
+                font-size: 23px;
+            }
+
+            .install-card {
+                padding: 22px 17px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .service-features {
+                gap: 8px;
+            }
+
+            .feature {
+                padding: 13px 5px;
+            }
+
+            .feature h3 {
+                font-size: 12px;
+            }
+
+            .feature p {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="install-hero">
+        <h1>درخواست <span>نصب و خدمات</span></h1>
+        <p>
+            برای نصب، راه‌اندازی یا تعمیر دوربین مداربسته،
+            درخواست خود را ثبت کنید تا برای هماهنگی با شما تماس بگیریم.
+        </p>
+    </header>
+
+    <main class="install-container">
+
+        <section class="service-features">
+            <div class="feature">
+                <div class="feature-icon">📷</div>
+                <h3>نصب دوربین</h3>
+                <p>نصب و راه‌اندازی تخصصی</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">🛠</div>
+                <h3>تعمیر و پشتیبانی</h3>
+                <p>رفع مشکلات سیستم</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">🔧</div>
+                <h3>مشاوره تخصصی</h3>
+                <p>انتخاب تجهیزات مناسب</p>
+            </div>
+        </section>
+
+        <section class="install-card">
+
+            <div class="form-heading">
+                <h2>فرم ثبت درخواست</h2>
+                <p>لطفاً اطلاعات خود را با دقت وارد کنید.</p>
+            </div>
+
+            <form id="installationForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>نام و نام خانوادگی *</label>
+                        <input type="text" name="fullName" placeholder="نام خود را وارد کنید" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>شماره تماس *</label>
+                        <input type="tel" name="phone" placeholder="09123456789" pattern="09[0-9]{9}" maxlength="11"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>شهر *</label>
+                        <input type="text" name="city" placeholder="نام شهر" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>نوع خدمات موردنیاز *</label>
+                        <select name="serviceType" required>
+                            <option value="">انتخاب کنید</option>
+                            <option>نصب دوربین مداربسته</option>
+                            <option>تعمیر دوربین مداربسته</option>
+                            <option>راه‌اندازی DVR / NVR</option>
+                            <option>بازدید و مشاوره</option>
+                            <option>سرویس و پشتیبانی</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>تعداد دوربین‌ها</label>
+                        <select name="cameraCount">
+                            <option>مشخص نیست</option>
+                            <option>۱ تا ۴ دوربین</option>
+                            <option>۵ تا ۸ دوربین</option>
+                            <option>۹ تا ۱۶ دوربین</option>
+                            <option>بیشتر از ۱۶ دوربین</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>نوع محل</label>
+                        <select name="placeType">
+                            <option>منزل</option>
+                            <option>مغازه</option>
+                            <option>شرکت / اداره</option>
+                            <option>کارگاه / کارخانه</option>
+                            <option>سایر</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>آدرس محل نصب</label>
+                        <input type="text" name="address" placeholder="آدرس یا محدوده محل موردنظر">
+                    </div>
+
+                    <div class="form-group full">
+                        <label>توضیحات بیشتر</label>
+                        <textarea name="description"
+                            placeholder="اگر توضیح خاصی درباره درخواست خود دارید، بنویسید..."></textarea>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    ثبت درخواست نصب
+                </button>
+
+                <p class="required-note">
+                    * تکمیل فیلدهای ستاره‌دار الزامی است.
+                </p>
+                <div class="success-message" id="successMessage">
+                    درخواست شما با موفقیت در این مرورگر ذخیره شد.
+                </div>
+
+            </form>
+        </section>
+    </main>
+
+    <script>
+        const form = document.getElementById("installationForm");
+        const successMessage = document.getElementById("successMessage");
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const formData = new FormData(form);
+
+            const request = {
+                id: Date.now(),
+                fullName: formData.get("fullName"),
+                phone: formData.get("phone"),
+                city: formData.get("city"),
+                serviceType: formData.get("serviceType"),
+                cameraCount: formData.get("cameraCount"),
+                placeType: formData.get("placeType"),
+                address: formData.get("address"),
+                description: formData.get("description"),
+                status: "جدید",
+                createdAt: new Date().toLocaleString("fa-IR")
+            };
+
+            try {
+                const requests = JSON.parse(
+                    localStorage.getItem("hadeseInstallationRequests") || "[]"
+                );
+
+                requests.push(request);
+
+                localStorage.setItem(
+                    "hadeseInstallationRequests",
+                    JSON.stringify(requests)
+                );
+
+                successMessage.style.display = "block";
+                form.reset();
+
+                successMessage.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+            } catch (error) {
+                alert("ذخیره درخواست انجام نشد. لطفاً دوباره تلاش کنید.");
+            }
+        });
+    </script>
+
+</body>
+
+</html>

@@ -117,3 +117,39 @@ if (slides.length > 0) {
     startSlider();
 }
 
+
+// =========================================
+// HADESE - HEADER SEARCH
+// =========================================
+
+const headerSearchInput = document.getElementById("searchInput");
+const headerSearchButton = document.getElementById("searchBtn");
+
+function goToShopSearch() {
+
+    if (!headerSearchInput) return;
+
+    const searchValue = headerSearchInput.value.trim();
+
+    if (!searchValue) {
+        headerSearchInput.focus();
+        return;
+    }
+
+    window.location.href =
+        "pages/shop.html?search=" + encodeURIComponent(searchValue);
+}
+
+// کلیک روی ذره‌بین
+if (headerSearchButton) {
+    headerSearchButton.addEventListener("click", goToShopSearch);
+}
+
+// زدن Enter
+if (headerSearchInput) {
+    headerSearchInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+            goToShopSearch();
+        }
+    });
+}

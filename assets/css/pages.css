@@ -2322,3 +2322,266 @@ utton:hover {
         gap: 6px;
     }
 }
+/* اصلاح نمایش فهرست استان‌ها */
+.form-group select#province {
+    color: #111827 !important;
+    background-color: #ffffff !important;
+    color-scheme: light;
+    font-family: "Vazirmatn", sans-serif !important;
+    font-size: 13px !important;
+    opacity: 1 !important;
+    appearance: auto;
+}
+
+.form-group select#province option {
+    color: #111827 !important;
+    background-color: #ffffff !important;
+    font-family: "Vazirmatn", sans-serif !important;
+    font-size: 13px !important;
+}
+
+
+/* =========================================
+   FAVORITES PAGE
+========================================= */
+
+.favorites-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 7%;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+}
+
+.favorites-logo {
+    color: #172554;
+    font-size: 23px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.favorites-header nav {
+    display: flex;
+    gap: 25px;
+}
+
+.favorites-header nav a {
+    color: #444;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.favorites-header nav a:hover {
+    color: #e63946;
+}
+
+.favorites-page {
+    width: 90%;
+    max-width: 1200px;
+    margin: 45px auto;
+    min-height: 65vh;
+}
+
+.favorites-title {
+    margin-bottom: 25px;
+}
+
+.favorites-title h1 {
+    color: #172554;
+    font-size: 27px;
+}
+
+.favorites-title h1 span {
+    color: #e63946;
+}
+
+.favorites-title p {
+    color: #777;
+    margin-top: 10px;
+}
+
+.favorites-count {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+.favorite-card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.favorite-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.favorite-card-image {
+    height: 210px;
+    padding: 15px;
+    background: #f8fafc;
+}
+
+.favorite-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.favorite-card-info {
+    padding: 18px;
+}
+
+.favorite-card-info h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.favorite-card-info h3 a {
+    color: #222;
+    text-decoration: none;
+}
+
+.favorite-category {
+    display: block;
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.favorite-price {
+    display: block;
+    color: #172554;
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.favorite-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.favorite-actions button {
+    border: none;
+    padding: 11px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+.favorite-add-cart {
+    flex: 1;
+    color: #fff;
+    background: #172554;
+}
+
+.favorite-add-cart:hover {
+    background: #263d78;
+}
+
+.favorite-remove {
+    color: #e63946;
+    background: #fff0f1;
+}
+
+.favorite-remove:hover {
+    background: #ffe0e3;
+}
+
+.favorites-empty {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 15px;
+}
+
+.empty-heart {
+    font-size: 75px;
+    color: #e63946;
+}
+
+.favorites-empty h2 {
+    color: #172554;
+    margin: 15px 0;
+}
+
+.favorites-empty p {
+    color: #777;
+    line-height: 2;
+}
+
+.back-to-shop {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    border-radius: 8px;
+    background: #172554;
+    color: #fff;
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .favorites-header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .favorites-header nav {
+        gap: 15px;
+        font-size: 13px;
+    }
+
+    .favorites-title h1 {
+        font-size: 22px;
+    }
+
+    .favorites-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Profile Favorites */
+
+.profile-favorites-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.profile-favorite-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: 10px;
+}
+
+.profile-favorite-item img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 8px;
+}
+
+.profile-favorite-item strong {
+    color: #172554;
+}
+
+.profile-favorite-item p {
+    color: #e63946;
+    margin-top: 8px;
+}

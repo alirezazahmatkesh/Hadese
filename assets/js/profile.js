@@ -29,6 +29,55 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("infoPhone").textContent = user.phone;
 
     // =========================================
+    // نمایش علاقه‌مندی‌های کاربر
+    // =========================================
+    const profileFavorites = document.getElementById("profileFavorites");
+
+    const favoriteIds = JSON.parse(
+        localStorage.getItem("hadeseFavorites")
+    ) || [];
+
+    const favoriteProducts = products.filter(product =>
+        favoriteIds.includes(product.id)
+    );
+
+    if (favoriteProducts.length === 0) {
+
+        profileFavorites.innerHTML = `
+        <p>هنوز محصولی به علاقه‌مندی‌ها اضافه نشده است.</p>
+    `;
+
+    } else {
+
+        profileFavorites.innerHTML = `
+        <div class="profile-favorites-list">
+
+            ${favoriteProducts.map(product => `
+                <div class="profile-favorite-item">
+
+                    <img
+                        src="../${product.image}"
+                        alt="${product.name}"
+                        onerror="this.style.display='none'"
+                    >
+
+                    <div>
+                        <strong>${product.name}</strong>
+                        <p>${formatPrice(product.price)}</p>
+                    </div>
+
+                </div>
+            `).join("")}
+
+        </div>
+
+        <p>
+            تعداد علاقه‌مندی‌ها:
+            ${favoriteProducts.length.toLocaleString("fa-IR")}
+        </p>
+    `;
+    }
+    // =========================================
     // نمایش سفارش‌های کاربر
     // =========================================
     const orders = JSON.parse(localStorage.getItem("hadeseOrders")) || [];

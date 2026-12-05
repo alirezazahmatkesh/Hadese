@@ -8,6 +8,25 @@ let minPrice = 0;
 let maxPrice = Infinity;
 let currentSort = "default";
 
+
+// =========================================
+// دریافت جستجو از آدرس صفحه
+// =========================================
+function loadSearchFromURL() {
+
+    const params = new URLSearchParams(window.location.search);
+
+    currentSearch = params.get("search") || "";
+
+    const searchInput =
+        document.getElementById("searchInput") ||
+        document.getElementById("shopSearch");
+
+    if (searchInput) {
+        searchInput.value = currentSearch;
+    }
+}
+
 // =========================================
 // نمایش محصولات
 // =========================================
@@ -121,37 +140,50 @@ function renderShopProducts() {
             .join("");
 }
 
+
 // =========================================
 // جستجو
 // =========================================
 function setupSearch() {
+
     const searchInput =
+        document.getElementById("searchInput") ||
         document.getElementById("shopSearch");
 
     const searchButton =
         document.getElementById("searchBtn");
 
-    if (!searchInput) {
-        return;
+    if (!searchInput) return;
+
+    // جستجوی زنده هنگام تایپ
+    searchInput.addEventListener("input", function () {
+
+        currentSearch = searchInput.value.trim();
+        renderShopProducts();
+
+    });
+
+    // کلیک روی ذره‌بین
+    if (searchButton) {
+        searchButton.addEventListener("click", function () {
+
+            currentSearch = searchInput.value.trim();
+            renderShopProducts();
+
+        });
     }
 
-    searchInput.addEventListener(
-        "input",
-        function () {
-            currentSearch =
-                searchInput.value.trim();
-            renderShopProducts();
-        }
-    );
+    // جستجو با Enter
+    searchInput.addEventListener("keydown", function (event) {
 
-    searchButton.addEventListener(
-        "click",
-        function () {
-            currentSearch =
-                searchInput.value.trim();
+        if (event.key === "Enter") {
+
+            currentSearch = searchInput.value.trim();
             renderShopProducts();
+
         }
-    );
+
+    });
 }
 
 // =========================================
@@ -275,15 +307,16 @@ function setupReset() {
 // =========================================
 // شروع فروشگاه
 // =========================================
-document.addEventListener(
-    "DOMContentLoaded",
-    function () {
-        renderShopProducts();
-        setupSearch();
-        setupCategories();
-        setupPriceFilter();
-        setupSort();
-        setupReset();
-        updateCartCount();
-    }
-);
+document.addEventListener("DOMContentLoaded", function () {
+
+    loadSearchFromURL();
+
+    renderShopProducts();
+    setupSearch();
+    setupCategories();
+    setupPriceFilter();
+    setupSort();
+    setupReset();
+    updateCartCount();
+
+});
